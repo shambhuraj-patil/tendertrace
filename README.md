@@ -2,30 +2,70 @@
 
 **Tender Requirement, Evidence & Compliance Intelligence**
 
-TenderTrace converts tender and RFP document packages into structured requirements and links each requirement to verifiable evidence in a company's document library. It identifies missing, uncertain, expired or potentially contradictory evidence and tracks the impact of amendments.
+TenderTrace helps organizations understand tender requirements and determine whether their existing documents provide the evidence needed to support a bid.
 
-## Product status
+Tender and RFP packages often contain lengthy documents, eligibility conditions, technical requirements, financial criteria, supporting-document requirements and amendments. Finding the relevant requirements and matching them to the correct organizational evidence can be time-consuming and error-prone.
 
-- Stage: 60-day MVP
-- Initial users: MSMEs and bid/proposal teams handling tender submissions
-- Initial stack: Python 3.12, FastAPI, Pydantic v2, PostgreSQL, SQLAlchemy 2.0, pgvector, React, Docker
-- Initial scope: one tender package and one organization's evidence library
+TenderTrace aims to make this process structured, traceable and easier to review.
+
+## The problem
+
+Preparing a tender response involves more than reading a document and searching for keywords.
+
+Organizations need to:
+- Identify individual requirements across lengthy tender documents.
+- Understand mandatory eligibility and supporting-document conditions.
+- Locate relevant evidence in their existing document library.
+- Verify whether evidence is current, complete and applicable.
+- Identify missing, uncertain or potentially contradictory evidence.
+- Understand how amendments affect previously reviewed requirements.
+- Maintain traceability between requirements and supporting documents.
+
+TenderTrace brings these activities into one evidence-oriented workflow.
 
 ## Core capabilities
 
-1. PDF and scanned-document ingestion.
-2. OCR and page-aware text extraction.
-3. Structured requirement extraction.
-4. Company evidence library.
-5. Semantic candidate matching.
-6. Source-page citations.
-7. Missing/uncertain/expired evidence review.
-8. Amendment comparison and revalidation.
-9. Human-reviewed compliance report.
+The platform is being developed around these capabilities:
+
+- **Document ingestion:** Process digital and scanned tender documents.
+- **OCR and text extraction:** Extract text while preserving page-level references.
+- **Requirement extraction:** Convert tender conditions into structured, reviewable requirements.
+- **Evidence library:** Organize an organization's supporting documents.
+- **Evidence matching:** Identify potentially relevant evidence for each requirement.
+- **Source traceability:** Link extracted requirements and evidence to their original document pages.
+- **Evidence validation:** Highlight missing, uncertain, expired or potentially contradictory evidence.
+- **Amendment intelligence:** Identify changed requirements and evidence that may need revalidation.
+- **Human-reviewed reports:** Present findings in a structured format for bid and proposal teams.
+
+## How it works
+
+1. Upload a tender or RFP document package.
+2. Extract and structure its requirements.
+3. Add or select supporting documents from the organization's evidence library.
+4. Identify candidate evidence for individual requirements.
+5. Review source references, missing evidence and uncertainties.
+6. Process amendments and revalidate affected requirements.
+7. Prepare a human-reviewed evidence and compliance report.
+
+## Design principles
+
+- Every extracted requirement should retain its source reference.
+- Evidence matches are suggestions, not proof of compliance.
+- Missing or uncertain evidence must remain visible.
+- Document amendments must not silently invalidate earlier reviews.
+- Uploaded document content is treated as untrusted input.
+- Organization data and documents must remain isolated.
+- Human review is required for consequential eligibility and compliance decisions.
 
 ## Important limitation
 
-TenderTrace supports document analysis and evidence organization. It does not provide legal advice, certify eligibility or guarantee tender compliance. Final decisions require qualified human review.
+TenderTrace supports document analysis, requirement organization and evidence traceability. It does not provide legal advice, certify eligibility, guarantee compliance or replace qualified tender and legal professionals.
+
+Final eligibility and submission decisions remain the responsibility of the organization.
+
+## Current development scope
+
+TenderTrace is under active development. Its initial scope focuses on analyzing a tender package against one organization's evidence library, with source-page traceability and human review.
 
 ## Documentation
 

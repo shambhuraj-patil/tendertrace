@@ -1,0 +1,14 @@
+flowchart TD
+    A[Upload Tender and Evidence PDFs] --> B[Validate and Store Version]
+    B --> C[Processing Queue]
+    C --> D[Isolated Parsing / OCR Worker]
+    D --> E[Page-aware Text and Chunks]
+    E --> F[Requirement Extraction]
+    E --> G[Evidence Indexing]
+    F --> H[Human Review]
+    G --> I[pgvector / Keyword Retrieval]
+    H --> J[Requirement-to-Evidence Matching]
+    I --> J
+    J --> K[Source-backed Match Results]
+    K --> L[Amendment Impact and Revalidation]
+    L --> M[Compliance Matrix]
